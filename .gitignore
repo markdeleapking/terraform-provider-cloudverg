@@ -1,0 +1,12 @@
+/dist/
+/terraform-provider-cloudverg
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+*.asc
+*.gpg
+.env*

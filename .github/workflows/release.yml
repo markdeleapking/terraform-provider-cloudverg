@@ -1,0 +1,24 @@
+# A version tag builds a draft release. The checksums are signed separately before it is published.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version: "1.27.5"
+      - uses: goreleaser/goreleaser-action@v7.3.0
+        with:
+          version: v2.20.6
+          args: release --clean --skip=sign
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TZ: UTC
