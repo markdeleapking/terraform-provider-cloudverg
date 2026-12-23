@@ -91,7 +91,7 @@ func firstOf(values ...string) string {
 }
 
 func (p *cloudvergProvider) Resources(context.Context) []func() resource.Resource {
-	return []func() resource.Resource{newPolicyResource, newGrantResource}
+	return []func() resource.Resource{newPolicyResource, newGrantResource, newVaultResource}
 }
 
 func (p *cloudvergProvider) DataSources(context.Context) []func() datasource.DataSource {

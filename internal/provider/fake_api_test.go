@@ -25,6 +25,7 @@ type fakeAPI struct {
 	grants    []map[string]any
 	publishes int
 	nextID    int
+	vault     fakeVault
 }
 
 func newFakeAPI(t *testing.T) *fakeAPI {
@@ -77,6 +78,9 @@ func (f *fakeAPI) serve(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Method != http.MethodGet && r.Header.Get("Idempotency-Key") == "" {
 		fail(w, 400, "bad_request", "No Idempotency-Key.")
+		return
+	}
+	if f.vault.serve(w, r) {
 		return
 	}
 	var in struct {
