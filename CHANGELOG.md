@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - `cloudverg_vault`: a VergVault vault with its machines, repositories, schedule and restore checks. Can be imported.
 

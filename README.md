@@ -8,7 +8,7 @@ Keep VergShield network policy and temporary access in OpenTofu or Terraform.
 
 ## Install
 
-The provider is installed by hand from the [GitHub release](https://github.com/markdeleapking/terraform-provider-cloudverg/releases/tag/v0.1.0). OpenTofu and Terraform use the same file, folder and source name. You need `curl` and `gpg`.
+The provider is installed by hand from the [GitHub release](https://github.com/markdeleapking/terraform-provider-cloudverg/releases/tag/v0.2.0). OpenTofu and Terraform use the same file, folder and source name. You need `curl` and `gpg`.
 
 ### OpenTofu
 
@@ -16,11 +16,11 @@ The provider is installed by hand from the [GitHub release](https://github.com/m
 
    ```sh
    SYSTEM=linux_amd64
-   NAME=terraform-provider-cloudverg_0.1.0
+   NAME=terraform-provider-cloudverg_0.2.0
    REPO=markdeleapking/terraform-provider-cloudverg
-   curl -fLO "https://github.com/$REPO/releases/download/v0.1.0/${NAME}_$SYSTEM.zip"
-   curl -fLO "https://github.com/$REPO/releases/download/v0.1.0/${NAME}_SHA256SUMS"
-   curl -fLO "https://github.com/$REPO/releases/download/v0.1.0/${NAME}_SHA256SUMS.sig"
+   curl -fLO "https://github.com/$REPO/releases/download/v0.2.0/${NAME}_$SYSTEM.zip"
+   curl -fLO "https://github.com/$REPO/releases/download/v0.2.0/${NAME}_SHA256SUMS"
+   curl -fLO "https://github.com/$REPO/releases/download/v0.2.0/${NAME}_SHA256SUMS.sig"
    curl -fLO "https://raw.githubusercontent.com/$REPO/main/signing-key-public.txt"
    ```
 
@@ -64,7 +64,7 @@ The provider is installed by hand from the [GitHub release](https://github.com/m
      required_providers {
        cloudverg = {
          source  = "cloudverg.com/cloudverg/cloudverg"
-         version = "0.1.0"
+         version = "0.2.0"
        }
      }
    }
