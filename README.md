@@ -125,6 +125,20 @@ tofu import cloudverg_shield_policy.office office
 
 With Terraform, type `terraform` in place of `tofu`.
 
+A VergVault vault, your git repositories copied between your own machines, is a resource too:
+
+```hcl
+resource "cloudverg_vault" "code" {
+  name         = "Company code"
+  network      = "office"
+  primary      = "git-1"
+  replicas     = ["git-2"]
+  repositories = ["website", "backend"]
+}
+```
+
+Terraform never deletes a repository: destroying the vault only stops the copying.
+
 Every setting is described in [docs](docs/index.md).
 
 ## Work on it
