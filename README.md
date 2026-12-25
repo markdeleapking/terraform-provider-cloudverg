@@ -1,6 +1,6 @@
 # Terraform provider for CloudVerg
 
-Keep VergShield network policy and temporary access in OpenTofu or Terraform.
+Keep the network policy and temporary access of VergMesh in OpenTofu or Terraform. The policy part of VergMesh is called VergShield.
 
 - `tofu plan` or `terraform plan` checks the policy against your network, runs the tests written in it, and stops on any error.
 - Moving a policy from watch to enforce lists the live connections it would stop, with the rules that would let them through.
@@ -125,7 +125,7 @@ tofu import cloudverg_shield_policy.office office
 
 With Terraform, type `terraform` in place of `tofu`.
 
-A VergVault vault, your git repositories copied between your own machines, is a resource too:
+A vault is a resource too. VergVault, the source code part of VergKeep, copies your git repositories between your own machines:
 
 ```hcl
 resource "cloudverg_vault" "code" {
