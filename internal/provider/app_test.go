@@ -147,8 +147,8 @@ func TestAppLifecycle(t *testing.T) {
 	dir := withVerg(t, f)
 	specA, specB := "app = \"shop\"\nmemory = 256\n", "app = \"shop\"\nmemory = 512\n"
 	run(t,
-		resource.TestStep{Config: block(f) + appConfig("app = \"other\"\n", ""), ExpectError: regexp.MustCompile(`the spec is for the app "other"`)},
-		resource.TestStep{Config: block(f) + appConfig("app = \"shop\"\nbroken\n", ""), ExpectError: regexp.MustCompile(`not a spec\s+VergShip can use`)},
+		resource.TestStep{Config: block(f) + appConfig("app = \"other\"\n", ""), ExpectError: regexp.MustCompile(`the\s+spec\s+is\s+for\s+the\s+app\s+"other"`)},
+		resource.TestStep{Config: block(f) + appConfig("app = \"shop\"\nbroken\n", ""), ExpectError: regexp.MustCompile(`not\s+a\s+spec\s+VergShip\s+can\s+use`)},
 		resource.TestStep{
 			PreConfig: func() { _ = os.Remove(filepath.Join(dir, "log")) },
 			Config:    block(f) + appConfig(specA, "") + releaseConfig(one),
