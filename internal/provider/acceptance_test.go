@@ -65,3 +65,20 @@ resource "cloudverg_shield_access_grant" "acc" {
 }
 `, network, policy, mode)
 }
+
+// A monitor on a test console, made, changed and removed.
+func TestAccMonitor(t *testing.T) {
+	const name = "cloudverg_monitor.acc"
+	config := func(rest string) string {
+		return "resource \"cloudverg_monitor\" \"acc\" {\n  name = \"terraform acceptance\"\n  target = \"https://example.com\"\n" + rest + "\n}\ndata \"cloudverg_servers\" \"all\" {}\n"
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: factories,
+		Steps: []resource.TestStep{
+			{Config: config("  interval_sec = 300\n  keyword = \"Example\"\n  tags = [\"acc\", \"shop\"]"), Check: resource.ComposeTestCheckFunc(
+				resource.TestCheckResourceAttr(name, "interval_sec", "300"), resource.TestCheckResourceAttr(name, "tags.#", "2"), resource.TestCheckResourceAttr("data.cloudverg_servers.all", "servers.#", "0"))},
+			{Config: config("  interval_sec = 600\n  public = true"), Check: resource.ComposeTestCheckFunc(resource.TestCheckResourceAttr(name, "public", "true"), resource.TestCheckNoResourceAttr(name, "keyword"))},
+			{ResourceName: name, ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"target"}},
+		},
+	})
+}

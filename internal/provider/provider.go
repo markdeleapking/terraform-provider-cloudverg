@@ -91,11 +91,11 @@ func firstOf(values ...string) string {
 }
 
 func (p *cloudvergProvider) Resources(context.Context) []func() resource.Resource {
-	return []func() resource.Resource{newPolicyResource, newGrantResource, newVaultResource}
+	return []func() resource.Resource{newPolicyResource, newGrantResource, newVaultResource, newAppResource, newReleaseResource, newMonitorResource}
 }
 
 func (p *cloudvergProvider) DataSources(context.Context) []func() datasource.DataSource {
-	return []func() datasource.DataSource{newNetworkDataSource}
+	return []func() datasource.DataSource{newNetworkDataSource, newServersDataSource}
 }
 
 // clientFrom reads the client out of the provider data. It is nil until the provider is configured.

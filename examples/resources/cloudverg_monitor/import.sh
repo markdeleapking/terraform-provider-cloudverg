@@ -1,0 +1,1 @@
+terraform import cloudverg_monitor.shop MONITOR_ID

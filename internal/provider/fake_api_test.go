@@ -26,6 +26,7 @@ type fakeAPI struct {
 	publishes int
 	nextID    int
 	vault     fakeVault
+	apps      fakeApps
 }
 
 func newFakeAPI(t *testing.T) *fakeAPI {
@@ -80,7 +81,7 @@ func (f *fakeAPI) serve(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "bad_request", "No Idempotency-Key.")
 		return
 	}
-	if f.vault.serve(w, r) {
+	if f.vault.serve(w, r) || f.apps.serve(w, r) {
 		return
 	}
 	var in struct {

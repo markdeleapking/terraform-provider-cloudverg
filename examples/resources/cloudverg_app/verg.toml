@@ -1,0 +1,15 @@
+name = "shop"
+repo = "https://github.com/acme/shop"
+branch = "main"
+
+[build]
+commands = ["npm ci", "npm run build"]
+
+[run]
+command = "node server.js"
+port = 3100
+health = "/healthz"
+memory = "512M"
+
+[site]
+hosts = ["shop.example.com"]

@@ -139,6 +139,34 @@ resource "cloudverg_vault" "code" {
 
 Terraform never deletes a repository: destroying the vault only stops the copying.
 
+An app on your own machine, the commit that is live, and a check that it answers:
+
+```hcl
+resource "cloudverg_app" "shop" {
+  node = "web-1"
+  name = "shop"
+  spec = file("verg.toml")
+}
+
+resource "cloudverg_app_release" "shop" {
+  node     = cloudverg_app.shop.node
+  app      = cloudverg_app.shop.name
+  commit   = "4f1c2a9d8b7e6f5a4c3b2d1e0f9a8b7c6d5e4f3a"
+  spec_sha = cloudverg_app.shop.spec_sha
+}
+
+resource "cloudverg_monitor" "shop" {
+  name   = "Shop"
+  target = "https://shop.example.com"
+}
+```
+
+A change to an app is signed with your own operator key by the `verg` command. Install and set up `verg` where you run Terraform. The provider never reads that key.
+The first time, apply `cloudverg_app` alone, add its `deploy_key` to the repository, and then apply the release.
+An app is protected: Terraform removes it, with its storage, only after you set `deletion_protection = false`.
+
+`cloudverg_servers` lists your VergCloud servers. An order spends money, so you make it in the console.
+
 Every setting is described in [docs](docs/index.md).
 
 ## Work on it

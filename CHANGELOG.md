@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- `cloudverg_app`: an app on one of your machines, signed with your own operator key by the `verg` command. Protected from removal by default. Can be imported.
+- `cloudverg_app_release`: the commit of an app that is live.
+- `cloudverg_monitor`: a check of a website, port, name or certificate. Can be imported.
+- `cloudverg_servers`: list your VergCloud servers.
+
 ## 0.2.0
 
 - `cloudverg_vault`: a VergVault vault with its machines, repositories, schedule and restore checks. Can be imported.
